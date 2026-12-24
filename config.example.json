@@ -1,0 +1,65 @@
+{
+  "threshold": 70,
+  "window_seconds": 10,
+  "warmup_requests": 3,
+  "alert_file": "",
+  "response": {
+    "enabled": true,
+    "dry_run": false,
+    "min_score": 70,
+    "ttl_seconds": 600,
+    "backend": "auto",
+    "state_file": "/var/lib/hound/state.json",
+    "allowlist": ["127.0.0.1", "::1"],
+    "actions": ["block"],
+    "signal_actions": {
+      "probe_sweep": ["block"],
+      "error_learning": ["ratelimit"],
+      "cred_velocity": ["drop_session"]
+    },
+    "ratelimit": {
+      "rate": "10/sec",
+      "burst": 20
+    },
+    "drop_session": {
+      "enabled": true
+    },
+    "kill_process": {
+      "enabled": false,
+      "allowlist_pids": []
+    }
+  },
+  "export": {
+    "evidence_dir": "/var/lib/hound/evidence",
+    "fail2ban": {
+      "enabled": true,
+      "log_file": "/var/log/hound-fail2ban.log",
+      "jail": "hound",
+      "use_client": false
+    },
+    "syslog": {
+      "enabled": false,
+      "network": "local",
+      "address": "/dev/log",
+      "facility": "local0"
+    },
+    "webhook": {
+      "enabled": false,
+      "url": "http://203.0.113.10:8080/hound",
+      "timeout_seconds": 5,
+      "retries": 3,
+      "backoff_ms": 200,
+      "secret": "change-me-placeholder",
+      "headers": {
+        "X-Hound-Environment": "example"
+      }
+    },
+    "siem": {
+      "enabled": false,
+      "format": "cef",
+      "network": "udp",
+      "address": "198.51.100.7:5514",
+      "facility": "local0"
+    }
+  }
+}

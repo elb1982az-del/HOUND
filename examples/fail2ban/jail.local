@@ -1,0 +1,9 @@
+[hound]
+enabled = true
+filter = hound
+logpath = /var/log/hound-fail2ban.log
+port = all
+maxretry = 1
+findtime = 60
+bantime = 600
+action = iptables-allports[name=hound, protocol=all]
